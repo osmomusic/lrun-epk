@@ -14,7 +14,7 @@ YT = '7DukCJCp7_4'
 YTU = f'https://www.youtube.com/watch?v={YT}'
 RA = 'https://www.reversalagency.com/artists/l-run'
 MAIL = 'booking@reversalagency.com'
-URL = os.environ.get('URL', 'https://osmomusic.github.io/lrun-epk/')
+URL = os.environ.get('URL', 'https://l-run.com/')
 S = 'target="_blank" rel="noopener noreferrer"'
 
 P = b64('portrait.webp')

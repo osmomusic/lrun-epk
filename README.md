@@ -1,6 +1,6 @@
 # L-Run — Official EPK
 
-Live site: https://osmomusic.github.io/lrun-epk/
+Live site: https://l-run.com/
 
 One-page electronic press kit for L-Run (Trance & Melodic Techno DJ / producer, since 2020): releases, bio, Bali live set, SoundCloud player, collaborations and booking via Reversal Agency (booking@reversalagency.com).
 

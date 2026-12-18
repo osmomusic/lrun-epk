@@ -161,7 +161,7 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 .bmail{display:block;margin-top:18px;font-size:14px;color:var(--mut)}.bmail a{color:var(--ink);border-bottom:1px solid var(--amb)}
 
 /* media */
-.media{display:grid;gap:22px}.spot.sp iframe{min-height:420px;background:#121212}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}@media(max-width:800px){.media{grid-template-columns:1fr}}.spot.sp iframe{min-height:450px;background:#121212}
 .vid{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
 .vid iframe,.vid button{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid button{cursor:pointer;padding:0;background:radial-gradient(70% 90% at 60% 40%,#14474c,#050b0d);color:var(--ink)}
@@ -170,7 +170,7 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 .vid button:hover .big{transform:scale(1.08)}.vid .big:after{content:"";border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #111;margin-left:6px}
 .vid .cap{position:absolute;left:22px;bottom:18px;text-align:left;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
 .spot{border-radius:12px;overflow:hidden;border:1px solid var(--line);min-height:352px;background:#081417;display:flex;flex-direction:column}
-.spot iframe{flex:1;width:100%;min-height:400px;border:0;background:#081417}.sclink{padding:12px 16px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amb);border-top:1px solid var(--line)}
+.spot iframe{flex:1;width:100%;min-height:450px;border:0;background:#081417}.sclink{padding:12px 16px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amb);border-top:1px solid var(--line)}
 @media(max-width:900px){.media{grid-template-columns:1fr}}
 
 
@@ -254,7 +254,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <p class="labels">Released on <b>Create Music</b> · <b>Sirup Music</b> · <b>Reversal Sound</b> · <b>Osmo Music</b> · <b>Black Hole Recordings</b></p></section></div>
 
 <div class="row">
-<section id="live" class="rv"><div class="sh"><h2>Live &amp; collabs</h2><hr><a class="more" href="#bali">Watch the set ↗</a></div><div class="list">{rows}</div></section>
+<section id="live" class="rv"><div class="list">{rows}</div></section>
 <section id="booking" class="rv"><div class="book">{STAGE}<h2>BOOK L-RUN</h2><p>Available for club shows, festivals, label events and special projects worldwide.</p><a class="btn am" href="#inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Booking / Contact ↗</a><span class="bmail">REVERSAL AGENCY · <a href="mailto:{MAIL}?subject=L-Run%20booking%20inquiry">{MAIL}</a></span></div></section></div>
 
 <section id="media" class="wrap rv" style="padding-block:54px;border-bottom:1px solid var(--line)"><div class="sh"><h2>Media</h2><hr><a class="more" href="{SC}" {S}>SoundCloud ↗</a></div>

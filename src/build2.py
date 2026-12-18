@@ -229,7 +229,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"MusicGroup","name":"L-Run","url":"{URL}","genre":["Trance","Melodic Techno"],"foundingDate":"2020","description":"L-Run is a Trance & Melodic Techno DJ and producer, active since 2020.","sameAs":["{SP}","{SC}","{BPA}","{AM}","{IG}"]}}</script>
 <style>{css}</style></head><body>
 <style>{page_css}</style>
-<header><div class="wrap"><a class="logo" href="#home">L-RUN</a><span class="tag">ARTIST / PRODUCER / DJ</span><button class="burger" aria-expanded="false" aria-controls="nav">MENU</button><nav id="nav" aria-label="Main navigation"><a class="on" href="#home">Home</a><a href="#music">Music</a><a href="#about">About</a><a href="#live">Live</a><a href="#media">Media</a><a href="#" data-print>EPK</a></nav><a class="btn" href="#booking">Booking / Contact ↗</a></div></header>
+<header><div class="wrap"><a class="logo" href="#home">L-RUN</a><span class="tag">ARTIST / PRODUCER / DJ</span><button class="burger" aria-expanded="false" aria-controls="nav">MENU</button><nav id="nav" aria-label="Main navigation"><a class="on" href="#home">Home</a><a href="#music">Music</a><a href="#about">About</a><a href="#bali">Live</a><a href="#media">Media</a><a href="#" data-print>EPK</a></nav><a class="btn" href="#booking">Booking / Contact ↗</a></div></header>
 <main id="home">
 <section class="hero"><div class="smoke"></div><div class="ring"></div><div class="beam b1"></div><div class="beam b2"></div>
 <div class="wrap"><div class="face"><img src="{P}" alt="L-Run — black-and-white portrait" width="1000" height="1000" fetchpriority="high"></div>
@@ -253,14 +253,10 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="facts"><div><b>2020</b><span>Active since</span></div><div><b>5</b><span>Labels</span></div><div><b>5</b><span>Collaborations</span></div><div><b>BALI</b><span>Live set</span></div></div>
 <p class="labels">Released on <b>Create Music</b> · <b>Sirup Music</b> · <b>Reversal Sound</b> · <b>Osmo Music</b> · <b>Black Hole Recordings</b></p></section></div>
 
-<div class="row">
-<section id="live" class="rv"><div class="list">{rows}</div></section>
-<section id="booking" class="rv"><div class="book">{STAGE}<h2>BOOK L-RUN</h2><p>Available for club shows, festivals, label events and special projects worldwide.</p><a class="btn am" href="#inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Booking / Contact ↗</a><span class="bmail">REVERSAL AGENCY · <a href="mailto:{MAIL}?subject=L-Run%20booking%20inquiry">{MAIL}</a></span></div></section></div>
-
 <section id="media" class="wrap rv" style="padding-block:54px;border-bottom:1px solid var(--line)"><div class="sh"><h2>Media</h2><hr><a class="more" href="{SC}" {S}>SoundCloud ↗</a></div>
 <div class="media one"><div class="spot sp"><iframe title="L-Run on Spotify — all tracks" src="https://open.spotify.com/embed/artist/2beNKOi5ETfOsrfHbKo3YP?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="sclink" href="{SP}" {S}>L-Run on Spotify ↗</a></div><div class="spot"><iframe title="L-Run on SoundCloud — all tracks" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/lrun2757&amp;color=%23f2b630&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false" loading="lazy"></iframe><a class="sclink" href="{SC}" {S}>L-Run on SoundCloud ↗</a></div></div></section>
 
-<section class="wrap rv" style="padding-block:54px"><div class="sh"><h2>Booking inquiry</h2><hr></div>
+<section id="booking" class="wrap rv" style="padding-block:54px"><div class="sh"><h2>Booking inquiry</h2><hr></div>
 <form id="inquiry" class="inq" aria-label="Booking inquiry"><label>Name<input id="f-name" name="name" autocomplete="name" required></label><label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label><label>Event date<input id="f-date" name="date" type="date"></label><label>City / venue<input id="f-loc" name="location"></label><label class="w">Details<textarea id="f-det" name="details" placeholder="Event, capacity, set length…"></textarea></label>
 <div class="ft"><button class="btn am" type="submit">Send inquiry ↗</button><p>Opens your email app, addressed to {MAIL}.</p></div></form>
 <div class="share"><span class="lab t" style="letter-spacing:.3em">Share</span><a href="https://wa.me/?text=L-Run%20EPK%20{share}" {S}>WhatsApp</a><a href="https://t.me/share/url?url={share}&amp;text=L-Run%20EPK" {S}>Telegram</a><a href="https://www.facebook.com/sharer/sharer.php?u={share}" {S}>Facebook</a><a href="https://twitter.com/intent/tweet?url={share}&amp;text=L-Run%20EPK" {S}>X</a><button type="button" id="copy-link">Copy link</button></div></section>
@@ -275,7 +271,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 const links=[...n.querySelectorAll('a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
 const spy=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}}}),{{rootMargin:'-45% 0px -50% 0px'}});
-['home','bali','music','about','live','media','booking'].forEach(id=>{{const el=document.getElementById(id);if(el)spy.observe(el)}});
+['home','bali','music','about','media','booking'].forEach(id=>{{const el=document.getElementById(id);if(el)spy.observe(el)}});
 document.addEventListener('click',e=>{{if(e.target.closest('[data-play]')){{const x=document.querySelector('.vid button');if(x)x.click();return}}const v=e.target.closest('.vid button');if(!v)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0';f.title='L-Run — live set, Bali';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.replaceWith(f)}});
 document.querySelectorAll('[data-print]').forEach(a=>a.addEventListener('click',e=>{{e.preventDefault();document.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));try{{window.print()}}catch(_){{}}}}));
 const f=document.getElementById('inquiry');f.addEventListener('submit',e=>{{e.preventDefault();const d=new FormData(f);

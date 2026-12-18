@@ -123,7 +123,7 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 .row>section{padding:44px clamp(16px,3vw,48px) 48px}
 .row>section+section{border-left:1px solid var(--line)}
 .sh{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-bottom:28px}.sh hr{flex:1;border:0;border-top:1px solid var(--line);margin:0}
-.rels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.rels.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 26px}
 .cv{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;aspect-ratio:1;background:#081417}
 .cv img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.rel:hover .cv img{transform:scale(1.05)}
 .rm{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:14px}
@@ -142,7 +142,7 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 .labels{margin-top:22px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);line-height:2}
 .labels b{color:var(--teal);font-weight:700}
 @media(max-width:1000px){.row{grid-template-columns:1fr}.row>section+section{border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:620px){.rels{grid-template-columns:repeat(2,minmax(0,1fr))}.rels .rel:nth-child(3){grid-column:1/-1;max-width:calc(50% - 11px)}.about{grid-template-columns:1fr}.shot{aspect-ratio:16/10}}
+@media(max-width:620px){.rels{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.shot{aspect-ratio:16/10}}
 
 /* live list (shows-style rows) */
 .list{border-top:1px solid var(--line)}
@@ -245,9 +245,8 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="vid"><button type="button" data-yt="{YT}" aria-label="Play the Bali live set"><img class="th" src="https://i.ytimg.com/vi/{YT}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" onerror="this.remove()"><img class="pf" src="{P}" alt="" width="1000" height="1000" loading="lazy"><span class="big" aria-hidden="true"></span><span class="cap">L-Run · Live DJ set · Bali</span></button></div></div></section>
 
 <div class="row">
-<section id="music" class="rv"><div class="sh"><h2>Latest releases</h2><hr><a class="more" href="{SP}" {S}>All releases ↗</a></div>
-<div class="rels">{''.join(rel(c,t,by,u,'New release') for c,t,by,u in latest)}</div>
-<p class="lab t sub">Top releases</p><div class="rels">{''.join(rel(c,t,by,u,'Top release') for c,t,by,u in top)}</div></section>
+<section id="music" class="rv"><div class="sh"><h2>Latest releases</h2><hr></div>
+<div class="rels four">{''.join(rel(c,t,by,u,'Release') for c,t,by,u in [top[2], latest[1], top[0], top[1]])}</div></section>
 <section id="about" class="rv"><div class="sh"><h2>About L-Run</h2><hr></div><div class="about"><div>
 <p>L-Run blends the emotional depth of melodic techno, the hypnotic energy of progressive and the uplifting spirit of trance into one distinctive sound — atmospheric soundscapes, driving basslines and powerful melodies.</p>
 <p>His catalogue includes <em>Utopia</em>, <em>Stay Right Here</em>, <em>Journey</em>, <em>Dusk</em>, <em>Awareness</em> and <em>Recalculation</em>. Behind the decks he moves between deep melodic atmospheres and euphoric trance moments.</p>

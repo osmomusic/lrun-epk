@@ -161,17 +161,28 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 .bmail{display:block;margin-top:18px;font-size:14px;color:var(--mut)}.bmail a{color:var(--ink);border-bottom:1px solid var(--amb)}
 
 /* media */
-.media{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.media{display:grid;gap:28px}
 .vid{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
 .vid iframe,.vid button{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid button{cursor:pointer;padding:0;background:radial-gradient(70% 90% at 60% 40%,#14474c,#050b0d);color:var(--ink)}
-.vid button img{position:absolute;right:0;top:0;height:100%;width:auto;filter:grayscale(1) contrast(1.15);mix-blend-mode:screen;-webkit-mask:radial-gradient(60% 70% at 55% 40%,#000 50%,transparent 100%);mask:radial-gradient(60% 70% at 55% 40%,#000 50%,transparent 100%)}
+.vid button img.pf{position:absolute;right:0;top:0;height:100%;width:auto;filter:grayscale(1) contrast(1.15);mix-blend-mode:screen;-webkit-mask:radial-gradient(60% 70% at 55% 40%,#000 50%,transparent 100%);mask:radial-gradient(60% 70% at 55% 40%,#000 50%,transparent 100%)}
 .vid .big{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:var(--amb);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(242,182,48,.2);transition:transform .2s}
 .vid button:hover .big{transform:scale(1.08)}.vid .big:after{content:"";border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent #111;margin-left:6px}
 .vid .cap{position:absolute;left:22px;bottom:18px;text-align:left;font-size:12px;letter-spacing:.3em;text-transform:uppercase}
 .spot{border-radius:12px;overflow:hidden;border:1px solid var(--line);min-height:352px;background:#081417;display:flex;flex-direction:column}
 .spot iframe{flex:1;width:100%;min-height:400px;border:0;background:#081417}.sclink{padding:12px 16px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amb);border-top:1px solid var(--line)}
 @media(max-width:900px){.media{grid-template-columns:1fr}}
+
+
+.bali{position:relative;padding:64px 0;border-bottom:1px solid var(--line);background:radial-gradient(50% 80% at 75% 50%,rgba(27,93,98,.45),transparent 70%),linear-gradient(180deg,#071417,var(--bg))}
+.bg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,4vw,64px);align-items:center}
+.bh{font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:.03em;margin:18px 0 16px}.bh i{display:inline-block;width:.16em;height:.16em;background:var(--amb);margin-left:.06em}
+.bp{font-size:18px;line-height:1.6;color:#dfe7e4;margin:22px 0 30px;max-width:460px}
+.bali .vid{border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(95,212,204,.25),0 0 60px rgba(95,212,204,.12)}
+.vid .th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;filter:saturate(.9) contrast(1.05)}
+.vid button:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(5,11,13,.75),transparent 45%)}
+.vid .big,.vid .cap{z-index:2}
+@media(max-width:900px){.bg{grid-template-columns:1fr}.bali .vid{order:-1}.bali{padding:44px 0}}
 
 /* inquiry */
 .inq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -201,7 +212,7 @@ def li(d, s_, h, p, pill, am, href):
     return f'<a class="li" href="{href}" {S if href.startswith("http") else ""}><div class="d">{d}<small>{s_}</small></div><div><h3>{h}</h3><p>{p}</p></div><span class="pill{" am" if am else ""}">{pill}</span><span class="ar" aria-hidden="true">→</span></a>'
 
 rows = ''.join([
-    li('ID', 'Bali', 'Bali, Indonesia', 'Live DJ set · video', 'Live set', True, '#media'),
+    li('ID', 'Bali', 'Bali, Indonesia', 'Live DJ set · video', 'Live set', True, '#bali'),
     li('01', 'Collab', 'Rafael Osmo', 'Switching · After the Dream', 'Collab', False, 'https://open.spotify.com/album/3jfm6xqA2KYuSOYyJfCLFk'),
     li('02', 'Collab', 'Sagi Kariv &amp; Eran Danieli', 'Breathe Again · Sirup Music', 'Collab', False, 'https://open.spotify.com/track/2VDn2QrowDozo59IP4QMkv'),
     li('03', 'Collab', 'Émilie Rachel', 'In the Hour · vocals', 'Collab', False, 'https://open.spotify.com/album/3Dh75R6fXQAxl8krRC08wk'),
@@ -228,6 +239,8 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <a class="now" href="https://open.spotify.com/album/3Dh75R6fXQAxl8krRC08wk" {S}><span class="wave" aria-hidden="true">{''.join(f'<span style="height:{h}px;animation-delay:{i*.07:.2f}s"></span>' for i,h in enumerate([5,8,12,9,16,22,14,26,18,11,7,13,6,4,3]))}</span>Latest release — <b>“In the Hour”</b> ▸</a></div></div>
 <div class="soc">{''.join(f'<a href="{u}" {S} aria-label="{n}">{ic(k)}</a>' for k,n,u in socials)}</div>
 <div class="motto">DRIVEN BY MELODY · DEFINED BY EMOTION</div></section>
+<section id="bali" class="bali rv"><div class="wrap bg"><div class="bt"><p class="lab">Featured · Live set</p><h2 class="bh">LIVE IN<br>BALI<i></i></h2><p class="lab t">Bali, Indonesia</p><p class="bp">L-Run’s signature sound, recorded live against one of the world’s most captivating tropical destinations — deep melodic atmospheres rising into euphoric trance.</p><div class="acts"><button type="button" class="btn am" data-play>▶&nbsp; Play the set</button><a class="btn" href="{YTU}" {S}>YouTube ↗</a></div></div>
+<div class="vid"><button type="button" data-yt="{YT}" aria-label="Play the Bali live set"><img class="th" src="https://i.ytimg.com/vi/{YT}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" onerror="this.remove()"><img class="pf" src="{P}" alt="" width="1000" height="1000" loading="lazy"><span class="big" aria-hidden="true"></span><span class="cap">L-Run · Live DJ set · Bali</span></button></div></div></section>
 
 <div class="row">
 <section id="music" class="rv"><div class="sh"><h2>Latest releases</h2><hr><a class="more" href="{SP}" {S}>All releases ↗</a></div>
@@ -241,12 +254,11 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <p class="labels">Released on <b>Create Music</b> · <b>Sirup Music</b> · <b>Reversal Sound</b> · <b>Osmo Music</b> · <b>Black Hole Recordings</b></p></section></div>
 
 <div class="row">
-<section id="live" class="rv"><div class="sh"><h2>Live &amp; collabs</h2><hr><a class="more" href="{YTU}" {S}>Watch the set ↗</a></div><div class="list">{rows}</div></section>
+<section id="live" class="rv"><div class="sh"><h2>Live &amp; collabs</h2><hr><a class="more" href="#bali">Watch the set ↗</a></div><div class="list">{rows}</div></section>
 <section id="booking" class="rv"><div class="book">{STAGE}<h2>BOOK L-RUN</h2><p>Available for club shows, festivals, label events and special projects worldwide.</p><a class="btn am" href="#inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Booking / Contact ↗</a><span class="bmail">REVERSAL AGENCY · <a href="mailto:{MAIL}?subject=L-Run%20booking%20inquiry">{MAIL}</a></span></div></section></div>
 
 <section id="media" class="wrap rv" style="padding-block:54px;border-bottom:1px solid var(--line)"><div class="sh"><h2>Media</h2><hr><a class="more" href="{SP}" {S}>Spotify ↗</a></div>
-<div class="media"><div><div class="vid"><button type="button" data-yt="{YT}" aria-label="Play the Bali live set"><img src="{P}" alt="" width="1000" height="1000" loading="lazy"><span class="big" aria-hidden="true"></span><span class="cap">Live set · Bali, Indonesia</span></button></div></div>
-<div class="spot"><iframe title="L-Run on SoundCloud — all tracks" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/lrun2757&amp;color=%23f2b630&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false" loading="lazy"></iframe><a class="sclink" href="{SC}" {S}>L-Run on SoundCloud ↗</a></div></div></section>
+<div class="media one"><div class="spot"><iframe title="L-Run on SoundCloud — all tracks" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/lrun2757&amp;color=%23f2b630&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false" loading="lazy"></iframe><a class="sclink" href="{SC}" {S}>L-Run on SoundCloud ↗</a></div></div></section>
 
 <section class="wrap rv" style="padding-block:54px"><div class="sh"><h2>Booking inquiry</h2><hr></div>
 <form id="inquiry" class="inq" aria-label="Booking inquiry"><label>Name<input id="f-name" name="name" autocomplete="name" required></label><label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label><label>Event date<input id="f-date" name="date" type="date"></label><label>City / venue<input id="f-loc" name="location"></label><label class="w">Details<textarea id="f-det" name="details" placeholder="Event, capacity, set length…"></textarea></label>
@@ -263,8 +275,8 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 const links=[...n.querySelectorAll('a[href^="#"]')].filter(a=>a.getAttribute('href').length>1);
 const spy=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}}}),{{rootMargin:'-45% 0px -50% 0px'}});
-['home','music','about','live','media','booking'].forEach(id=>{{const el=document.getElementById(id);if(el)spy.observe(el)}});
-document.addEventListener('click',e=>{{const v=e.target.closest('.vid button');if(!v)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0';f.title='L-Run — live set, Bali';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.replaceWith(f)}});
+['home','bali','music','about','live','media','booking'].forEach(id=>{{const el=document.getElementById(id);if(el)spy.observe(el)}});
+document.addEventListener('click',e=>{{if(e.target.closest('[data-play]')){{const x=document.querySelector('.vid button');if(x)x.click();return}}const v=e.target.closest('.vid button');if(!v)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0';f.title='L-Run — live set, Bali';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.replaceWith(f)}});
 document.querySelectorAll('[data-print]').forEach(a=>a.addEventListener('click',e=>{{e.preventDefault();document.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));try{{window.print()}}catch(_){{}}}}));
 const f=document.getElementById('inquiry');f.addEventListener('submit',e=>{{e.preventDefault();const d=new FormData(f);
 const body='Name: '+d.get('name')+'\\nEmail: '+d.get('email')+'\\nEvent date: '+d.get('date')+'\\nCity / venue: '+d.get('location')+'\\n\\n'+d.get('details');

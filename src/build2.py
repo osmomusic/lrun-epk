@@ -34,7 +34,7 @@ ICON = {
  'beatport': '<path d="M9 3h2.4v7.3a5.6 5.6 0 1 1-2.4 4.6zm4.8 8.4a3.4 3.4 0 1 0 0 6.9 3.4 3.4 0 0 0 0-6.9z"/>',
 }
 def ic(n, cls='i'):
-    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">{ICON[n]}</svg>'
+    return f'<svg class="{cls} ic-{n}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">{ICON[n]}</svg>'
 socials = [('spotify', 'Spotify', SP), ('youtube', 'YouTube', YTU), ('soundcloud', 'SoundCloud', SC), ('instagram', 'Instagram', IG), ('apple', 'Apple Music', AM), ('beatport', 'Beatport', BPA)]
 
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>'
@@ -111,8 +111,10 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 .wave{display:flex;align-items:center;gap:3px;height:28px}.wave span{width:2px;background:var(--teal);border-radius:2px;animation:wv 1.1s ease-in-out infinite alternate}
 @keyframes wv{from{transform:scaleY(.25)}}
 .soc{position:absolute;right:clamp(14px,2.4vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
-.soc a{display:grid;place-items:center;width:44px;height:44px;color:var(--ink);opacity:.85;transition:color .2s,transform .2s}.soc a:hover{color:var(--teal);transform:scale(1.12)}
-.i{width:20px;height:20px}
+.soc a{display:grid;place-items:center;transition:transform .2s,filter .2s}
+.i{width:23px;height:23px}
+.ic-spotify{color:#1DB954}.ic-youtube{color:#FF0000}.ic-soundcloud{color:#FF5500}.ic-instagram{fill:url(#igg)}.ic-apple{color:#FA243C}.ic-beatport{color:#01FF95}
+.soc a{width:51px;height:51px;opacity:1}.soc a:hover,footer .s a:hover{transform:scale(1.15);filter:drop-shadow(0 0 8px currentColor)}footer .s a{width:51px;height:51px}
 .motto{position:absolute;right:clamp(16px,4vw,56px);bottom:26px;font-size:11px;letter-spacing:.36em;color:var(--mut);padding-bottom:10px;border-bottom:1px solid var(--line)}
 @media(max-width:900px){.hero{min-height:0}.face{position:relative;right:auto;max-width:none;width:min(100%,520px);height:auto;margin:0 auto -60px;order:-1}.hc{min-height:0;padding-top:0}.hero .wrap{display:flex;flex-direction:column}.soc{position:static;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:center;margin:26px 0 0}.motto{position:static;display:block;text-align:center;margin:18px auto 26px;border:0;letter-spacing:.2em;font-size:10px}.ring{width:120vw;right:-40vw;top:4%}.beam.b2{right:4%}.now{flex-wrap:wrap;gap:10px 16px}}
 
@@ -199,7 +201,7 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 
 footer{padding:34px 0 40px}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;justify-content:space-between}
-footer .s{display:flex;gap:4px}footer .s a{display:grid;place-items:center;width:44px;height:44px;color:var(--mut)}footer .s a:hover{color:var(--teal)}
+footer .s{display:flex;gap:4px}footer .s a{display:grid;place-items:center;transition:transform .2s}
 footer p{margin:0;font-size:13px;color:var(--mut)}footer p a{color:var(--ink);border-bottom:1px solid currentColor}
 
 /* reveal */
@@ -228,7 +230,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"MusicGroup","name":"L-Run","url":"{URL}","genre":["Trance","Melodic Techno"],"foundingDate":"2020","description":"L-Run is a Trance & Melodic Techno DJ and producer, active since 2020.","sameAs":["{SP}","{SC}","{BPA}","{AM}","{IG}"]}}</script>
 <style>{css}</style></head><body>
-<style>{page_css}</style>
+<style>{page_css}</style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs></svg>
 <header><div class="wrap"><a class="logo" href="#home">L-RUN</a><span class="tag">ARTIST / PRODUCER / DJ</span><button class="burger" aria-expanded="false" aria-controls="nav">MENU</button><nav id="nav" aria-label="Main navigation"><a class="on" href="#home">Home</a><a href="#music">Music</a><a href="#about">About</a><a href="#bali">Live</a><a href="#media">Media</a><a href="#" data-print>EPK</a></nav><a class="btn" href="#booking">Booking / Contact ↗</a></div></header>
 <main id="home">
 <section class="hero"><div class="smoke"></div><div class="ring"></div><div class="beam b1"></div><div class="beam b2"></div>

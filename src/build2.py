@@ -130,7 +130,7 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 .rm p.by{letter-spacing:.04em;text-transform:none;font-size:13px;color:var(--teal)}
 .pl{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-6px -6px 0 0;color:var(--amb)}.pl svg{width:30px;height:30px;transition:transform .2s}.pl:hover svg{transform:scale(1.15)}
 .sub{margin:38px 0 20px}
-.about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.about{display:block;max-width:640px}
 .about p{margin:0 0 16px;font-size:16px;color:#dfe7e4}
 .about em{color:var(--ink)}
 .shot{border-radius:6px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1.05;background:#071316}
@@ -247,10 +247,9 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <div class="rels">{''.join(rel(c,t,by,u,'New release') for c,t,by,u in latest)}</div>
 <p class="lab t sub">Top releases</p><div class="rels">{''.join(rel(c,t,by,u,'Top release') for c,t,by,u in top)}</div></section>
 <section id="about" class="rv"><div class="sh"><h2>About L-Run</h2><hr></div><div class="about"><div>
-<p>Active since 2020, L-Run blends the emotional depth of melodic techno, the hypnotic energy of progressive and the uplifting spirit of trance into one distinctive sound — atmospheric soundscapes, driving basslines and powerful melodies.</p>
+<p>L-Run blends the emotional depth of melodic techno, the hypnotic energy of progressive and the uplifting spirit of trance into one distinctive sound — atmospheric soundscapes, driving basslines and powerful melodies.</p>
 <p>His catalogue includes <em>Utopia</em>, <em>Stay Right Here</em>, <em>Journey</em>, <em>Dusk</em>, <em>Awareness</em> and <em>Recalculation</em>. Behind the decks he moves between deep melodic atmospheres and euphoric trance moments.</p>
-<a class="more" href="{RA}" {S}>Full bio at Reversal ↗</a></div><div class="shot">{STAGE}</div></div>
-<div class="facts"><div><b>2020</b><span>Active since</span></div><div><b>5</b><span>Labels</span></div><div><b>5</b><span>Collaborations</span></div><div><b>BALI</b><span>Live set</span></div></div>
+</div></div>
 <p class="labels">Released on <b>Create Music</b> · <b>Sirup Music</b> · <b>Reversal Sound</b> · <b>Osmo Music</b> · <b>Black Hole Recordings</b></p></section></div>
 
 <section id="media" class="wrap rv" style="padding-block:54px;border-bottom:1px solid var(--line)"><div class="sh"><h2>Media</h2><hr><a class="more" href="{SC}" {S}>SoundCloud ↗</a></div>

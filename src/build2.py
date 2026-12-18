@@ -161,7 +161,7 @@ background:radial-gradient(60% 70% at 72% 45%,#14474c 0%,#0a262b 35%,transparent
 .bmail{display:block;margin-top:18px;font-size:14px;color:var(--mut)}.bmail a{color:var(--ink);border-bottom:1px solid var(--amb)}
 
 /* media */
-.media{display:grid;gap:28px}
+.media{display:grid;gap:22px}.spot.sp iframe{min-height:420px;background:#121212}
 .vid{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}
 .vid iframe,.vid button{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid button{cursor:pointer;padding:0;background:radial-gradient(70% 90% at 60% 40%,#14474c,#050b0d);color:var(--ink)}
@@ -257,8 +257,8 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <section id="live" class="rv"><div class="sh"><h2>Live &amp; collabs</h2><hr><a class="more" href="#bali">Watch the set ↗</a></div><div class="list">{rows}</div></section>
 <section id="booking" class="rv"><div class="book">{STAGE}<h2>BOOK L-RUN</h2><p>Available for club shows, festivals, label events and special projects worldwide.</p><a class="btn am" href="#inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Booking / Contact ↗</a><span class="bmail">REVERSAL AGENCY · <a href="mailto:{MAIL}?subject=L-Run%20booking%20inquiry">{MAIL}</a></span></div></section></div>
 
-<section id="media" class="wrap rv" style="padding-block:54px;border-bottom:1px solid var(--line)"><div class="sh"><h2>Media</h2><hr><a class="more" href="{SP}" {S}>Spotify ↗</a></div>
-<div class="media one"><div class="spot"><iframe title="L-Run on SoundCloud — all tracks" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/lrun2757&amp;color=%23f2b630&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false" loading="lazy"></iframe><a class="sclink" href="{SC}" {S}>L-Run on SoundCloud ↗</a></div></div></section>
+<section id="media" class="wrap rv" style="padding-block:54px;border-bottom:1px solid var(--line)"><div class="sh"><h2>Media</h2><hr><a class="more" href="{SC}" {S}>SoundCloud ↗</a></div>
+<div class="media one"><div class="spot sp"><iframe title="L-Run on Spotify — all tracks" src="https://open.spotify.com/embed/artist/2beNKOi5ETfOsrfHbKo3YP?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="sclink" href="{SP}" {S}>L-Run on Spotify ↗</a></div><div class="spot"><iframe title="L-Run on SoundCloud — all tracks" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/lrun2757&amp;color=%23f2b630&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false" loading="lazy"></iframe><a class="sclink" href="{SC}" {S}>L-Run on SoundCloud ↗</a></div></div></section>
 
 <section class="wrap rv" style="padding-block:54px"><div class="sh"><h2>Booking inquiry</h2><hr></div>
 <form id="inquiry" class="inq" aria-label="Booking inquiry"><label>Name<input id="f-name" name="name" autocomplete="name" required></label><label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label><label>Event date<input id="f-date" name="date" type="date"></label><label>City / venue<input id="f-loc" name="location"></label><label class="w">Details<textarea id="f-det" name="details" placeholder="Event, capacity, set length…"></textarea></label>
